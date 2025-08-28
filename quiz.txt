@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Java Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    .quiz-container {
+      background: #fff;
+      padding: 30px;
+      max-width: 600px;
+      margin: auto;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    .question {
+      margin-bottom: 15px;
+    }
+    .answers label {
+      display: block;
+      margin: 5px 0;
+    }
+    #submit {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #5cb85c;
+      border: none;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="quiz-container">
+  <h2>Java Basics Quiz</h2>
+  <form id="quiz-form">
+    <div class="question">
+      <p>1. What is the size of int in Java?</p>
+      <div class="answers">
+        <label><input type="radio" name="q1" value="a"> 8 bytes</label>
+        <label><input type="radio" name="q1" value="b"> 2 bytes</label>
+        <label><input type="radio" name="q1" value="c"> 4 bytes</label>
+        <label><input type="radio" name="q1" value="d"> Depends on the system</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>2. Which keyword is used to inherit a class in Java?</p>
+      <div class="answers">
+        <label><input type="radio" name="q2" value="a"> implement</label>
+        <label><input type="radio" name="q2" value="b"> inherit</label>
+        <label><input type="radio" name="q2" value="c"> extends</label>
+        <label><input type="radio" name="q2" value="d"> super</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>3. Which of these is not a Java keyword?</p>
+      <div class="answers">
+        <label><input type="radio" name="q3" value="a"> static</label>
+        <label><input type="radio" name="q3" value="b"> try</label>
+        <label><input type="radio" name="q3" value="c"> Integer</label>
+        <label><input type="radio" name="q3" value="d"> new</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <p>4. What is the default value of a boolean in Java?</p>
+      <div class="answers">
+        <label><input type="radio" name="q4" value="a"> true</label>
+        <label><input type="radio" name="q4" value="b"> false</label>
+        <label><input type="radio" name="q4" value="c"> 0</label>
+        <label><input type="radio" name="q4" value="d"> null</label>
+      </div>
+    </div>
+
+    <button type="button" id="submit">Submit</button>
+    <div id="result"></div>
+  </form>
+</div>
+
+<script>
+  document.getElementById('submit').addEventListener('click', function() {
+    const answers = {
+      q1: 'c',
+      q2: 'c',
+      q3: 'c',
+      q4: 'b'
+    };
+
+    let score = 0;
+    let total = Object.keys(answers).length;
+
+    for (let key in answers) {
+      const selected = document.querySelector(`input[name="${key}"]:checked`);
+      if (selected && selected.value === answers[key]) {
+        score++;
+      }
+    }
+
+    document.getElementById('result').textContent = `You scored ${score} out of ${total}.`;
+  });
+</script>
+
+</body>
+</html>
